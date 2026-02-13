@@ -6,12 +6,9 @@ use App\Http\Controllers\Api\TaskApiController;
 use App\Http\Controllers\Api\TaskCommentApiController;
 
 /*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-| Šitos route automatiškai turi prefixą: /api
-| Pvz: /api/tasks
-|--------------------------------------------------------------------------
+ API Routes
+ Šitos route automatiškai turi prefixą: /api
+ Pvz: /api/tasks
 */
 
 Route::prefix('v1')->group(function () {
@@ -27,15 +24,15 @@ Route::prefix('v1')->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout']);
 
         /*
-        | TASKS (API)
-        | IMPORTANT: pridedam name('api.')
-        | Kad nesikirstų su web route vardais
+         TASKS (API)
+         IMPORTANT: pridedam name('api.')
+         Kad nesikirstų su web route vardais
         */
         Route::apiResource('tasks', TaskApiController::class)
             ->names('api.tasks');
 
         /*
-        | COMMENTS
+         COMMENTS
         */
         Route::post(
             '/tasks/{task}/comments',
@@ -48,7 +45,7 @@ Route::prefix('v1')->group(function () {
         )->name('api.comments.destroy');
 
         /*
-        | XML EXPORT
+         XML EXPORT
         */
         Route::get(
             '/tasks-export/xml',
